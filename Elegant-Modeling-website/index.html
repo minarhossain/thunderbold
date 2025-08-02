@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Video with Overlay Text and Background Sound</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body,
+      html {
+        height: 100%;
+        overflow: hidden;
+        font-family: Arial, sans-serif;
+      }
+
+      .video-container {
+        position: relative;
+        height: 100vh;
+        width: 100%;
+      }
+
+      video {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .overlay-text {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        color: white;
+        font-size: 3rem;
+        font-weight: bold;
+        text-align: center;
+        background: rgba(0, 0, 0, 0.4);
+        padding: 20px 40px;
+        border-radius: 10px;
+      }
+
+      .controls {
+        position: absolute;
+        bottom: 20px;
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        gap: 20px;
+      }
+
+      .controls button {
+        padding: 10px 20px;
+        font-size: 16px;
+        cursor: pointer;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="video-container">
+      <!-- Video Background -->
+      <video id="bg-video" autoplay muted loop>
+        <source src="thunder.mp4" type="video/mp4" />
+        Your browser does not support the video tag.
+      </video>
+
+      <!-- Overlay Text -->
+      <div class="overlay-text">Welcome to ThunderBold WebSite</div>
+
+      <!-- Optional Controls -->
+      <div class="controls">
+        <button onclick="toggleAudio()">Sound</button>
+      </div>
+    </div>
+
+    <!-- Background Sound -->
+    <audio id="bg-audio" autoplay loop>
+      <source src="thunder.mp4" type="audio/mpeg" />
+      Your browser does not support the audio element.
+    </audio>
+
+    <script>
+      const audio = document.getElementById("bg-audio");
+
+      function toggleAudio() {
+        if (audio.paused) {
+          audio.play();
+        } else {
+          audio.pause();
+        }
+      }
+
+      // Optional: Unmute after user interaction (for browser autoplay policies)
+      window.addEventListener(
+        "click",
+        () => {
+          audio.play().catch(() => {});
+        },
+        { once: true }
+      );
+    </script>
+  </body>
+</html>
+
+<!-- https://themewagon.github.io/nomad-force/ -->

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Price Range Slider</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <h2>Price Range</h2>
+      <div class="values">
+        <input type="number" id="minPrice" value="100" min="0" max="1000" />
+        <input type="number" id="maxPrice" value="900" min="0" max="1000" />
+      </div>
+      <div class="slider-container">
+        <div class="slider-track"></div>
+        <input
+          type="range"
+          id="minSlider"
+          class="range-input"
+          min="0"
+          max="1000"
+          value="100"
+        />
+        <input
+          type="range"
+          id="maxSlider"
+          class="range-input"
+          min="0"
+          max="1000"
+          value="900"
+        />
+      </div>
+    </div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
